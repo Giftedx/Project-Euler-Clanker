@@ -29,7 +29,9 @@ public static class TestRunner {
         {111, "612407567715"}, {112, "1587000"}, {113, "51161058134250"}, {114, "16475640049"}, {115, "168"},
         {116, "20492570929"}, {117, "100808458960497"}, {118, "44680"}, {119, "248155780267521"}, {120, "333082500"},
         {121, "2269"}, {122, "1582"}, {123, "21035"}, {124, "21417"}, {125, "2906969179"},
-        {126, "18522"}, {127, "18407904"}, {128, "14516824220"}, {129, "1000023"}, {130, "149253"}
+        {126, "18522"}, {127, "18407904"}, {128, "14516824220"}, {129, "1000023"}, {130, "149253"},
+        {131, "173"}, {132, "843296"}, {133, "453647705"}, {134, "18613426663617118"}, {135, "4989"},
+        {136, "2544559"}, {137, "1120149658760"}, {138, "1118049290473932"}
     };
 
     public static void RunAll() {
@@ -38,7 +40,7 @@ public static class TestRunner {
         int total = ProblemFactory.SolvedProblems();
         Console.WriteLine($"Running {total} problems...\n");
 
-        int passed = 0, failed = 0, errors = 0;
+        int passed = 0, failed = 0, errors = 0, unverified = 0;
         var overallWatch = Stopwatch.StartNew();
 
         for (int i = 1; i <= total; i++) {
@@ -63,7 +65,7 @@ public static class TestRunner {
                     }
                 } else {
                     status = "NO ANSWER KEY";
-                    passed++; // don't count as failure
+                    unverified++; // an unverified solution must not pass a "verify all" gate
                 }
 
                 Console.WriteLine($"Problem {i:D3}: {resultStr,-20} {status,-30} ({watch.Elapsed.TotalMilliseconds:F3} ms)");
@@ -74,9 +76,9 @@ public static class TestRunner {
         }
 
         overallWatch.Stop();
-        Console.WriteLine($"\n{passed} passed, {failed} failed, {errors} errors — {overallWatch.Elapsed.TotalMilliseconds:F0} ms total");
+        Console.WriteLine($"\n{passed} passed, {failed} failed, {errors} errors, {unverified} unverified — {overallWatch.Elapsed.TotalMilliseconds:F0} ms total");
 
-        if (failed > 0 || errors > 0)
+        if (failed > 0 || errors > 0 || unverified > 0)
             Environment.ExitCode = 1;
     }
 }

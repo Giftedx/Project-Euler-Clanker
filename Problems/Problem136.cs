@@ -5,15 +5,17 @@ public class Problem136 : Problem {
         return CountNWithExactly(1, 50_000_000);
     }
 
-    // Same equation as P135. Count n with exactly one (a, d) factorization.
+    // Same count as P135 (see there for the derivation): the number of solutions of
+    // n = x^2 - y^2 - z^2 over positive AP triples is #{ (f,g) : f*g=n, (f+g)%4==0, g <= 3f-4 }.
+    // Here we want the n < 5*10^7 that have exactly one solution. long product throughout.
     private int CountNWithExactly(int target, int limit) {
         byte[] counts = new byte[limit];
-        for (int a = 1; a < limit; a++) {
-            for (int d = (a + 4) / 5; d < a; d++) {
-                int n = a * (4 * d - a);
-                if (n <= 0) continue;
-                if (n >= limit) break;
-                if (counts[n] < 3) counts[n]++;
+        for (long f = 1; f < limit; f++) {
+            for (long g = 1; f * g < limit; g++) {
+                if ((f + g) % 4 == 0 && g <= 3 * f - 4) {
+                    int n = (int)(f * g);
+                    if (counts[n] < 3) counts[n]++;
+                }
             }
         }
         int total = 0;

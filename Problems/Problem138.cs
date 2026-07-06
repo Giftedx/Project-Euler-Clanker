@@ -5,37 +5,22 @@ public class Problem138 : Problem {
         return SumSmallest12L();
     }
 
-    // Isoceles with base b, legs L, h = b/2 ± 1. Leg L = sqrt((b/2)^2 + h^2).
-    // L^2 = (b/2)^2 + (b/2 ± 1)^2. Equivalently: b = 2m, L^2 = m^2 + (m ± 1)^2.
-    // This leads to Pell equation. Known recurrence: L_{n+1} = 17*L_n - L_{n-1} + 8 (sign-aware).
-    // Alternatively, use the closed-form via L values that satisfy 5*L^2 - 4*L + ... = perfect square.
-    // Known sequence: 17, 305, 5473, 98209, ..., satisfying L_{n+1} = 18*L_n - L_{n-1} - 16... (OEIS A007805-ish).
-    // Pell approach: we want x^2 - 5*y^2 = -4 (y = L, x relates to b). Solutions follow.
+    // Isosceles triangle: base b, equal legs L, height h to the base, with h = b ± 1
+    // (the height is one unit off the base). From h^2 + (b/2)^2 = L^2 with b even this gives
+    //   5b^2 ± 8b + 4 = (2L)^2,
+    // a Pell-type relation whose leg values are L = 17, 305, 5473, 98209, ... satisfying
+    //   L_{n+1} = 18*L_n - L_{n-1}   (seed L_0 = 1 degenerate, L_1 = 17).
+    // (The earlier version modelled h = b/2 ± 1, the wrong constraint, and summed the negative-Pell
+    // leg sequence instead — it returned 80780 rather than the sum of the twelve smallest legs.)
+    // Sum the twelve smallest L; the 12th is ~1.1e15, so the total fits in a long.
     private long SumSmallest12L() {
-        // Iterate m; for each m, check if m^2 + (m-1)^2 OR m^2 + (m+1)^2 is a perfect square.
-        // Use Pell equation: m^2 + (m±1)^2 = L^2 => 2m^2 ± 2m + 1 = L^2.
-        // Rearranging: (2m ± 1)^2 + 1 = 2L^2. Let u = 2m ± 1: u^2 - 2L^2 = -1. Negative Pell.
-        // Fundamental (u, L) = (1, 1); next via (u, L) -> (3u + 4L, 2u + 3L). But we need m and L integer with m > 0.
-        long total = 0;
-        int found = 0;
-        long u = 1, L = 1;
-        while (found < 12) {
-            (u, L) = (3 * u + 4 * L, 2 * u + 3 * L);
-            // Extract m: u = 2m - 1 or 2m + 1. Only even (u - 1)/2 or (u + 1)/2 works when u is odd.
-            if (u % 2 == 0) continue;
-            long m1 = (u - 1) / 2;
-            long m2 = (u + 1) / 2;
-            // Check which one corresponds to valid L and nonzero base
-            foreach (long m in new[] { m1, m2 }) {
-                if (m <= 0) continue;
-                // Check whether the (base, height) = (2m, m ± 1) give integer L = this L
-                if (2 * m * m + 2 * m + 1 == L * L || 2 * m * m - 2 * m + 1 == L * L) {
-                    total += L;
-                    found++;
-                    if (found >= 12) break;
-                }
-            }
+        long prev = 1, cur = 17, sum = 0;
+        for (int i = 0; i < 12; i++) {
+            sum += cur;
+            long next = 18 * cur - prev;
+            prev = cur;
+            cur = next;
         }
-        return total;
+        return sum;
     }
 }

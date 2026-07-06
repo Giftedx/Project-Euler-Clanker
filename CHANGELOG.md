@@ -1,5 +1,30 @@
 # Changelog
 
+## Answer-key verification of Problems 131-138 (July 2026)
+
+Problems 131-138 had been added without answer keys, and the `--verify` gate counted a
+missing key as a pass — so five wrong solutions were riding green undetected. Each answer was
+re-derived independently (from-scratch Python, cross-checked against direct brute force where
+feasible) and the gate was made honest.
+
+### Bug Fixes
+
+- **Problem 132** (repunit factors): excluded only 5, not 3. `10 ≡ 1 (mod 3)` made it count 3 as
+  a false factor and drop the true 40th prime. `843296` (was `683298`).
+- **Problem 133** (primes never dividing R(10ⁿ)): omitted 3 from the seed sum (3 never divides
+  R(10ⁿ) since the digit-sum 10ⁿ is not a multiple of 3). `453647705` (was `453647702`).
+- **Problem 135 / 136** (x²−y²−z² over AP triples): the `a*(4d−a)` tally overflowed 32-bit int
+  at the 10⁶ / 5·10⁷ scale in the negative start region. Reimplemented as a long divisor count.
+  `4989` / `2544559` (were `5553` / `3847364`).
+- **Problem 138** (isosceles h = b ± 1): modelled the wrong constraint (h = b/2 ± 1) and summed
+  the wrong Pell sequence. Rebuilt on `L_{n+1} = 18·L_n − L_{n-1}`. `1118049290473932` (was `80780`).
+
+### Gate
+
+- `TestRunner` now records missing-answer-key solutions as **unverified** and fails the run
+  (exit 1) instead of counting them as passed. Answer keys added for 131-138. Full `--verify`:
+  **138 passed, 0 unverified**.
+
 ## Performance Optimization Pass (April 2026)
 
 Comprehensive algorithmic optimization of all 60 Project Euler solutions, verified against known answers. Total execution time reduced from **640ms to 391ms (39% faster)** with 2 bug fixes.

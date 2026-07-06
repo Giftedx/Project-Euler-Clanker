@@ -13,7 +13,9 @@ public class Problem132 : Problem {
         int found = 0;
         for (int p = 3; found < 40; p++) {
             if (!Library.IsPrime(p)) continue;
-            if (p == 5) continue;
+            // 3 and 5 never divide R(10^9): 5 (repunit ends in 1) and 3 (digit-sum 10^9 is not
+            // divisible by 3). ModPow(10, n, 3) == 1 would otherwise count 3 as a false factor.
+            if (p == 3 || p == 5) continue;
             if (ModPow(10, n, p) == 1) { sum += p; found++; }
         }
         return sum;

@@ -9,7 +9,10 @@ public class Problem133 : Problem {
     // So sum primes p < limit where ord_p(10) has a prime factor other than 2, 5 — these "never divide".
     private long SumPrimesNotDividingAnyPower10Repunit(int limit) {
         bool[] sieve = Library.GetSieve(limit);
-        long sum = 2 + 5; // p = 2 and p = 5 never divide repunit
+        // 2, 3 and 5 never divide any R(10^n): 2/5 (repunit is odd, ends in 1) and 3 (R(10^n)
+        // has digit-sum 10^n, which is never divisible by 3). The p=3 loop iteration below is
+        // not added (ord_3(10)=1 strips to 1), so it must be seeded here.
+        long sum = 2 + 3 + 5;
         for (int p = 3; p < limit; p++) {
             if (!sieve[p]) continue;
             if (p == 5) continue;
