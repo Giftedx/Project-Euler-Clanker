@@ -24,10 +24,12 @@ public class Problem018 : Problem {
     }
 
     private int MaxPathSum() {
-        for (int i = _triangle.Count - 2; i >= 0; i--)
-        for (int j = 0; j < _triangle[i].Length; j++)
-            _triangle[i][j] += Math.Max(_triangle[i + 1][j], _triangle[i + 1][j + 1]);
+        List<int[]> triangle = _triangle.Select(row => (int[])row.Clone()).ToList();
 
-        return _triangle[0][0];
+        for (int i = triangle.Count - 2; i >= 0; i--)
+        for (int j = 0; j < triangle[i].Length; j++)
+            triangle[i][j] += Math.Max(triangle[i + 1][j], triangle[i + 1][j + 1]);
+
+        return triangle[0][0];
     }
 }
