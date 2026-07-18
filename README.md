@@ -12,7 +12,7 @@
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat&logo=csharp&logoColor=white)
 ![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?style=flat&logo=dotnet&logoColor=white)
 ![Problems solved](https://img.shields.io/badge/problems-138_solved-2ea44f?style=flat)
-![Verified](https://img.shields.io/badge/answer_keys-130%2F130_passing-2ea44f?style=flat)
+![Verified](https://img.shields.io/badge/answer_keys-138%2F138_passing-2ea44f?style=flat)
 ![Over-engineered](https://img.shields.io/badge/architecture-too_much_for_sums-b88f2e?style=flat)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
@@ -29,7 +29,7 @@ This is not that. This is **138 Project Euler solutions** wrapped in the kind of
 Every solution is verified against the known answer. All 138 run clean in **under 9 seconds** total.
 
 ```
-138 passed, 0 failed, 0 errors — 8983 ms total
+138 passed, 0 failed, 0 errors, 0 unverified — 8983 ms total
 ```
 
 ## Quick start
@@ -112,7 +112,7 @@ The factory finds it automatically — no registration, no switch statement, no 
 
 ## Verification status
 
-All **138** implemented problems run without error. The answer-key harness verifies the first **130** against their published Project Euler answers (the 8 most recent solutions run clean but aren't yet in the key). Re-run any time with:
+All **138** implemented problems run without error. The answer-key harness verifies all **138** against their published Project Euler answers. Re-run any time with:
 
 ```bash
 dotnet run -c Release -- --verify
