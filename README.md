@@ -53,7 +53,7 @@ dotnet run -c Release
 | `t` | Run the scratch `Test` routine |
 | `--verify` *(CLI flag)* | Run all problems against the answer key and exit `0`/`1` |
 
-Individual and range benchmarks JIT-warm each solution, force a clean GC for single runs, and time 100 iterations to report the best/mean/worst — overkill, lovingly.
+Individual runs JIT-warm the solution, force a clean GC, and time 1 run reporting a single time; range benchmarks JIT-warm each solution and time 100 iterations to report the best/mean/worst — overkill, lovingly.
 
 ## The "too much architecture", annotated
 
